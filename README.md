@@ -1,10 +1,12 @@
-# Blender Shorts Studio
+# Blender Shorts Studio — OKAPI
+
+Aktif üretim dili Amerikan İngilizcesidir. Almanca altyapısı ileride kullanmak için korunmuştur. İngilizce ses için voice_direction.md dosyasındaki karşılaştırma ve iyileştirme sürecini uygula.
 
 Codex ve Antigravity için aynı proje. Konuyu ajan araştırır, kaynaklı çekim planını JSON olarak yazar. Python her repliği seslendirir, süreyi ölçer ve Blender çekimlerini buna göre zamanlar. FFmpeg altyazıyı ve ses efektlerini ekler. Film kendiliğinden yayımlanmaz.
 
 ## Tek görüntüyle İngilizce ve Almanca
 
-Ajanın varsayılanı iki dildir. Eski tek dil komutları korunur. Ortak 3D çekimler bir kez render edilir. İki dilde sahne süresini uzun replik belirler. Kısa kaydın sonuna sessizlik eklenir. Fark 450 ms üzerinde ise konsoldaki uyarıya göre metni kısalt. Replikleri dinlemeden doğal telaffuz varsayma.
+OKAPI'nin varsayılanı yalnız İngilizcedir. Aşağıdaki çift dilli özellikler yalnızca açık istekle kullanılır. Ortak 3D çekimler bir kez render edilir. İki dilde sahne süresini uzun replik belirler. Kısa kaydın sonuna sessizlik eklenir. Fark 450 ms üzerinde ise konsoldaki uyarıya göre metni kısalt. Replikleri dinlemeden doğal telaffuz varsayma.
 
 ~~~powershell
 .\\.venv\\Scripts\\python.exe produce.py examples/boston-bilingual.json --bilingual --hook --audio-only
