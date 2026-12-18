@@ -5,7 +5,9 @@ description: Find evidence-backed English 3D Shorts topics, distinguish rising d
 
 # Trend ve konu seçimi
 
-Varsayılan pazarlar ABD, Almanya, Avusturya ve İsviçre, anlatım İngilizce, rapor Türkçe. Ücretli hizmet kullanma. Tarama isteği tek başına çekim, kurulum veya yayın izni vermez.
+Education (Eğitim) kanalına uygun adaylar seç. Her adayda bir öğrenme hedefi ve 3D ile görünür kılınabilen bir neden-sonuç ilişkisi ver. Sırf gündemde olması yeterli değildir. Kategoriden RPM sıralaması çıkarma.
+
+Varsayılan pazarlar ABD, Almanya, Avusturya ve İsviçre, anlatım İngilizce ve Almanca, rapor Türkçe. Ücretli hizmet kullanma. Tarama isteği tek başına çekim, kurulum veya yayın izni vermez.
 
 ## Kanıt
 

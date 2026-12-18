@@ -1,6 +1,6 @@
 ---
 name: blender-5-3-shorts
-description: Build a 9:16 Blender science or history short from a topic, direct English and German narration, render, subtitle and verify the MP4.
+description: Build a 9:16 educational Blender history, science or engineering short from a topic, direct English and German narration, render, subtitle and verify the MP4.
 ---
 
 # Konudan filme
@@ -14,3 +14,7 @@ description: Build a 9:16 Blender science or history short from a topic, direct 
 ## Konu seçimi ve çekim denetimi
 
 Konu belirtilmediyse veya trend araştırması istendiyse önce .agents/skills/shorts-trends/SKILL.md yönergelerini kullan. Kullanıcı belirli bir konu seçtiyse sırf daha popüler görünüyor diye değiştirme. Yalnız rapor istenirse üretime geçme. Çekim istendiğinde production-review.md ölçütlerini uygula.
+
+## Eğitim hedefi
+
+Ana kategori Education (Eğitim). Her video tek bir soruya yanıt versin. İzleyicinin ne öğrendiğini bir cümlede tanımla. İlk karede sonucu göster, mekanizmayı veya tarihsel nedenleri adımlara ayır ve finalde soruyu yanıtla. İki dilde de öğrenme hedefini koru. Temsili animasyonla doğrulanmış ölçümleri ayır. Teslim notlarında önerilen kategoriyi belirt. Kategori seçimini gelir garantisi gibi sunma.
