@@ -39,15 +39,20 @@ def research(topic):
     return "\n".join(p["text"] for p in parts),refs
 
 
-def make_plan(topic,notes,refs):
+def make_plan(topic,notes,refs,bilingual=False):
     prompt=(ROOT/"director.md").read_text(encoding="utf8")
     example=(ROOT/"examples/eclipse.json").read_text(encoding="utf8")
+    if bilingual:
+        prompt+="\n"+(ROOT/"localization.md").read_text(encoding="utf8")
     parts=content(request({"text":{"format":{"type":"json_object"}},
         "instructions":prompt+"\nReturn one JSON object only. Use design shots only. Example format:\n"+example,
         "input":json.dumps({"topic":topic,"evidence":notes})}))
     plan=json.loads(parts[0]["text"])
     plan.update(topic=topic,sources=refs)
     validate(plan)
+    if bilingual:
+        from dual import validate_pair
+        validate_pair(plan)
     if any(b["scene"]!="design" for b in plan["beats"]):
         raise ValueError("Expected declarative designs")
     return plan
@@ -58,6 +63,7 @@ if __name__=="__main__":
     p.add_argument("topic")
     p.add_argument("--paid-planning",action="store_true",required=True)
     p.add_argument("--profile",choices=["draft","preview","final"],default="draft")
+    p.add_argument("--bilingual",action="store_true")
     args=p.parse_args()
     (ROOT/"runs").mkdir(exist_ok=True)
     directory=Path(tempfile.mkdtemp(dir=ROOT/"runs",prefix="research-"))
@@ -65,5 +71,5 @@ if __name__=="__main__":
     notes,refs=research(args.topic)
     (directory/"evidence.md").write_text(notes+"\n\n"+"\n".join(refs),encoding="utf8")
     path=directory/"plan.json"
-    path.write_text(json.dumps(make_plan(args.topic,notes,refs),indent=2),encoding="utf8")
-    subprocess.run([sys.executable,str(ROOT/"produce.py"),str(path),"--profile",args.profile],check=True)
+    path.write_text(json.dumps(make_plan(args.topic,notes,refs,args.bilingual),indent=2),encoding="utf8")
+    subprocess.run([sys.executable,str(ROOT/"produce.py"),str(path),"--profile",args.profile]+(["--bilingual"] if args.bilingual else []),check=True)

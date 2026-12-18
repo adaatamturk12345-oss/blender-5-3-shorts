@@ -20,6 +20,18 @@ NICHE = re.compile(
     r"pyramid\w*|archaeolog\w*|ancient|battle|siege|expedition|aviation|"
     r"aircraft|engine\w*|invention|airlines flight|titanic|dinosaur\w*|fossil\w*|"
     r"extinction|earth|gravity|nasa|discovery|history|world war|meteorite|shipbuilding|volcanoes|supernova|black hole|blizzard|flying|tsunamis|airship|wreck|steam|tornadoes|glaciers|satellite|skyscraper|spaceflight|railroad|aerospace|astronaut|cosmic|mount everest|extraterrestrial|floods|hurricanes|drought|meteor shower|volcano|geology|superconductivity|submersible|erupt\w*)\b",re.I)
+GERMAN = re.compile(
+    r"\b\w*(?:erdbeben|vulkan|ausbruch|hochwasser|flut|sturm|lawine|einsturz|"
+    r"finsternis|sonnenwende|mond|weltall|raumfahrt|rakete|sternschuppen|"
+    r"flugzeug|luftfahrt|brücke|eisenbahn|schiff|untergang|ozean|gletscher|"
+    r"technik|maschine|motor|erfindung|geschichte|entdeckung|archäologie|"
+    r"weltkrieg|schlacht|forschung|wissenschaft|physik|kernkraft|sonne|erde)\w*\b",re.I)
+
+
+def relevant(name):
+    return bool(NICHE.search(name) or GERMAN.search(name))
+
+
 EXCLUDE = re.compile(r"\b(?:film|series|episode|game|album|song|season|fictional|novel|football|wrestling|miss earth|earth-\d+|movie|manga|anime|betting|casino|lottery)\b",re.I)
 
 
@@ -32,8 +44,8 @@ def get(url):
         return data
 
 
-def wiki(day):
-    url=WIKI+day.strftime("%Y/%m/%d")
+def wiki(day,base=WIKI):
+    url=base+day.strftime("%Y/%m/%d")
     item=json.loads(get(url))["items"][0]
     if tuple(int(item[k]) for k in ("year","month","day"))!=(day.year,day.month,day.day):
         raise ValueError("Wrong day")
@@ -53,11 +65,11 @@ def google(xml,now):
         except (ValueError,TypeError,OverflowError):
             continue
         title=entry.findtext("title","").strip()
-        if not title or not NICHE.search(title) or EXCLUDE.search(title):
+        if not title or not relevant(title) or EXCLUDE.search(title):
             continue
         rows.append(dict(topic=title,published=when.isoformat(),
                          approx_traffic=entry.findtext("{*}approx_traffic"),
-                         niche=bool(NICHE.search(title))))
+                         niche=relevant(title)))
     return rows
 
 
@@ -70,7 +82,7 @@ def rank(days,searches,limit):
     result=[]
     for name,views in days[latest].items():
         match=name.casefold() in names
-        if not NICHE.search(name) or EXCLUDE.search(name) or name.startswith(("Special:","Wikipedia:","List of ")):
+        if not relevant(name) or EXCLUDE.search(name) or name.startswith(("Special:","Wikipedia:","List of ")):
             continue
         history=[days[d][name] for d in dates[1:] if name in days[d]]
         baseline=statistics.median(history) if len(history)>=2 else None
@@ -86,11 +98,13 @@ def rank(days,searches,limit):
 
 
 def collect(now,geo,limit):
+    project="de" if geo in {"DE","AT","CH"} else "en"
+    base=WIKI.replace("en.wikipedia",project+".wikipedia")
     days,errors={},[]
     searches=[]
     jobs=[now.date()-dt.timedelta(days=i) for i in range(1,6)]
     with ThreadPoolExecutor(max_workers=2) as pool:
-        results={d:pool.submit(wiki,d) for d in jobs}
+        results={d:pool.submit(wiki,d,base) for d in jobs}
         try:
             searches=google(get(RSS+geo),now)
             if not searches:
@@ -106,7 +120,7 @@ def collect(now,geo,limit):
         errors.append("Latest available Wikipedia table is stale")
         days.clear()
     return dict(utc=now.isoformat(),google_source=RSS+geo,google=searches,
-                wiki_sources=[WIKI+d.strftime("%Y/%m/%d") for d in sorted(days,reverse=True)],
+                market=geo,wiki_language=project,wiki_sources=[base+d.strftime("%Y/%m/%d") for d in sorted(days,reverse=True)],
                 wikipedia=rank(days,searches,limit),warnings=errors)
 
 

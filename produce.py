@@ -104,6 +104,9 @@ def captions(text, start, duration, folder):
 
 def prepare(plan, out, args):
     validate(plan)
+    if getattr(args,"bilingual",False):
+        from dual import prepare_pair
+        return prepare_pair(plan,out,args)
     fps=15 if args.profile=="draft" else 30
     plan.update(fps=fps,profile=args.profile,engine=args.engine,voice=args.voice)
     voice,fx=bytearray(),bytearray()
@@ -144,8 +147,15 @@ def assemble(out):
                     raise
                 shutil.copyfile(src,dest)
     result=out/"film.mp4"
-    encode(argparse.Namespace(frames=frames,fps=plan["fps"],voice=out/"voice.wav",
-           fx=out/"fx.wav",captions=True,output=result))
+    if plan.get("bilingual"):
+        subprocess.run(["ffmpeg","-loglevel","error","-n","-framerate",str(plan["fps"]),
+                        "-start_number","1","-i",str(frames/"shot_%04d.png"),
+                        "-i",str(out/"mix-en.wav"),"-c:v","libx264","-pix_fmt","yuv420p",
+                        "-crf","17","-c:a","aac","-b:a","192k","-movflags","+faststart",
+                        "-metadata:s:a:0","language=eng",str(result)],check=True)
+    else:
+        encode(argparse.Namespace(frames=frames,fps=plan["fps"],voice=out/"voice.wav",
+               fx=out/"fx.wav",captions=True,output=result))
     meta=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-of","json",str(result)]))
     streams={s["codec_type"]:s for s in meta["streams"]}
     video=streams["video"]
@@ -159,12 +169,19 @@ def main():
     p.add_argument("plan",type=Path)
     p.add_argument("--engine",choices=["kokoro","openai","eleven"],default="kokoro")
     p.add_argument("--voice")
+    p.add_argument("--bilingual",action="store_true")
+    group=p.add_mutually_exclusive_group()
+    group.add_argument("--de-engine",choices=["windows","openai","eleven"],default="windows")
+    group.add_argument("--de-wav-dir",type=Path)
+    p.add_argument("--de-voice")
     p.add_argument("--profile",choices=["draft","preview","final"],default="draft")
     p.add_argument("--audio-only", action="store_true")
     p.add_argument("--hook", action="store_true")
     p.add_argument("--blender",default=os.getenv("BLENDER") or shutil.which("blender") or
         r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe")
     args=p.parse_args()
+    if (args.de_wav_dir or args.de_voice or args.de_engine!="windows") and not args.bilingual:
+        p.error("Use --bilingual for German options")
     if not all(shutil.which(c) for c in ("ffmpeg","ffprobe")):
         p.error("Install FFmpeg and FFprobe")
     if not args.audio_only and not shutil.which(args.blender):

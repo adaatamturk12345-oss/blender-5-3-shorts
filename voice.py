@@ -35,11 +35,18 @@ def local():
     return Kokoro(*weights())
 
 
-def speak(beat, engine, voice, folder):
+def speak(beat, engine, voice, folder, language="en", recording=None):
     speed, pitch, pause, tag, direction = STYLES[beat["style"]]
     text = beat["text"]
     raw, wav = folder/"take.wav", folder/"voice.wav"
-    if engine == "kokoro":
+    if engine == "recorded":
+        raw = recording
+    elif engine == "windows":
+        from windows_voice import synthesize
+        synthesize(text, voice, speed, raw)
+    elif engine == "kokoro":
+        if language != "en":
+            raise ValueError("This Kokoro bundle only supports English in Studio")
         import soundfile as sf
         # Pitch and speaking rate are applied together to preserve consonants.
         samples, hz = local().create(text, sentence_pause=.12, voice=voice or "am_michael",
@@ -52,22 +59,22 @@ def speak(beat, engine, voice, folder):
             {"Authorization": "Bearer "+os.environ["OPENAI_API_KEY"]},
             {"model": "gpt-4o-mini-tts", "voice": voice or "cedar",
              "input": text, "response_format": "wav",
-             "instructions": "Same American documentary storyteller throughout. "+direction}))
+             "instructions": ("Speak natural standard German for Germany. Keep a consistent documentary voice. " if language=="de" else "Same American documentary storyteller throughout. ")+direction}))
     elif engine == "eleven":
         vid = voice or os.environ["ELEVENLABS_VOICE_ID"]
         if not re.fullmatch(r"[A-Za-z0-9_-]+", vid):
             raise ValueError("Invalid voice id")
         result = json.loads(post(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps",
             {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
-            {"model_id": "eleven_v3", "text": f"[{tag}] {text}"}))
+            {"model_id": "eleven_v3", "language_code":language, "text": f"[{tag}] {text}"}))
         raw = folder/"take.mp3"
         raw.write_bytes(base64.b64decode(result["audio_base64"]))
         (folder/"alignment.json").write_text(json.dumps(result.get("alignment")))
     else:
         raise ValueError(engine)
-    chain = f"aresample=24000,asetrate={round(24000*pitch)},aresample=48000," if engine=="kokoro" else ""
+    chain = f"aresample=24000,asetrate={round(24000*pitch)},aresample=48000," if engine in ("kokoro","windows") else ""
     chain += "highpass=f=70,acompressor=threshold=0.12:ratio=2:attack=10:release=100,loudnorm=I=-17:TP=-2:LRA=8"
-    subprocess.run(["ffmpeg","-loglevel","error","-n","-i",str(raw),"-af",chain,
+    subprocess.run(["ffmpeg","-loglevel","error","-n","-protocol_whitelist","file","-i",str(raw),"-af",chain,
                     "-ar","48000","-ac","1","-c:a","pcm_s16le",str(wav)], check=True)
     with wave.open(str(wav)) as f:
         data = f.readframes(f.getnframes())

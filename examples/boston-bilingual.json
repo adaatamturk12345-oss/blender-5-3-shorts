@@ -1,0 +1,61 @@
+{
+  "topic": "Boston 1919 — Great Molasses Flood",
+  "sources": [
+    "https://www.smithsonianmag.com/smart-news/why-boston-molasses-disaster-was-so-deadly-180961209/",
+    "https://www.history.com/articles/great-molasses-flood-of-1919"
+  ],
+  "beats": [
+    {
+      "text": "Think you could outrun this wave?",
+      "style": "hook",
+      "scene": "street",
+      "fx": "sweep",
+      "de": "Könntest du dieser Welle davonlaufen?"
+    },
+    {
+      "text": "Look closer. That's not water.",
+      "style": "suspense",
+      "scene": "crest",
+      "fx": "none",
+      "de": "Schau genau hin. Das ist kein Wasser."
+    },
+    {
+      "text": "It's molasses!",
+      "style": "reveal",
+      "scene": "wave",
+      "fx": "hit",
+      "de": "Das ist Melasse!"
+    },
+    {
+      "text": "In Boston, in nineteen nineteen, a giant steel tank burst.",
+      "style": "rush",
+      "scene": "tank",
+      "fx": "metal",
+      "de": "Neunzehnhundertneunzehn platzte in Boston ein riesiger Stahltank."
+    },
+    {
+      "text": "The flood raced through the streets at an estimated thirty-five miles an hour.",
+      "style": "explain",
+      "scene": "street",
+      "fx": "sweep",
+      "de": "Die Flut raste mit geschätzt sechsundfünfzig Kilometern pro Stunde durch die Straßen."
+    },
+    {
+      "text": "Twenty-one people lost their lives.",
+      "style": "gravity",
+      "scene": "aftermath",
+      "fx": "none",
+      "de": "Einundzwanzig Menschen starben."
+    }
+  ],
+  "metadata": {
+    "en": {
+      "title": "Could You Outrun Boston’s Molasses Flood?",
+      "description": "In 1919, a wave of molasses flooded Boston’s North End. AI narration and illustrative 3D animation."
+    },
+    "de": {
+      "title": "Wärst du der Melasseflut von Boston entkommen?",
+      "description": "1919 überschwemmte eine Welle aus Melasse Bostons North End. 3D-Rekonstruktion mit KI-Stimme."
+    }
+  }
+}
