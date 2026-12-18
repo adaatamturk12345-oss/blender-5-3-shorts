@@ -1,0 +1,12 @@
+__pycache__/
+*.blend*
+out*/
+*.mp4
+.env
+.venv/
+models/
+runs/
+assets/
+*.wav
+*.onnx
+*.bin
