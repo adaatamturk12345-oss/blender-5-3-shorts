@@ -52,3 +52,4 @@ def animate_emission_pulse(mat, frame_start, frame_peak, frame_end, low=0.5, hig
     inp.keyframe_insert(data_path="default_value", frame=frame_peak)
     inp.default_value = low
     inp.keyframe_insert(data_path="default_value", frame=frame_end)
+
