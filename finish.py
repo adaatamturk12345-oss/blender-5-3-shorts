@@ -31,7 +31,7 @@ def encode(args):
     if args.captions:
         if not (directory/"captions.srt").is_file():
             raise ValueError("Missing captions.srt in frame directory")
-        cmd.extend(["-vf", "subtitles=captions.srt:force_style='Fontsize=14,Bold=1,MarginV=52,Outline=1'"])
+        cmd.extend(["-vf", "subtitles=captions.srt:force_style='Fontname=DejaVu Sans,Fontsize=13,Bold=1,MarginV=56,MarginL=6,MarginR=6,Outline=1.25,Shadow=0.5,PrimaryColour=&H0039E9FF'"])
     subprocess.run(cmd + ["-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p",
                           "-movflags", "+faststart", str(Path(args.output).resolve())],
                    cwd=directory, check=True)
@@ -41,7 +41,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("frames")
     p.add_argument("output")
-    p.add_argument("--fps", type=int, default=30, choices=[24, 25, 30, 50, 60])
+    p.add_argument("--fps", type=int, default=30, choices=[15, 24, 25, 30, 50, 60])
     p.add_argument("--voice")
     p.add_argument("--fx")
     p.add_argument("--captions", action="store_true")

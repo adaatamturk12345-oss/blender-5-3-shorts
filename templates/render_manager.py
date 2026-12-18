@@ -4,7 +4,7 @@ import bpy
 
 
 def configure(scene, profile="preview"):
-    percent, samples = {"test": (20, 4), "preview": (50, 8), "final": (100, 32)}[profile]
+    percent, samples = {"draft": (30, 2), "test": (20, 4), "preview": (50, 8), "final": (100, 32)}[profile]
     r = scene.render
     r.resolution_percentage = percent
     r.image_settings.file_format = "PNG"

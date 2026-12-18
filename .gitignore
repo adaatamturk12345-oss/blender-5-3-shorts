@@ -3,3 +3,10 @@ __pycache__/
 out*/
 *.mp4
 .env
+.venv/
+models/
+runs/
+assets/
+*.wav
+*.onnx
+*.bin

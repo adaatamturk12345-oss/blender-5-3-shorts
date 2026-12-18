@@ -1,13 +1,12 @@
 ---
 name: blender-5-3-shorts
-description: Plan, build and check vertical Blender history and science shorts. Use for Blender Python shots, hook rewrites, voice direction, camera motion, preview renders and narrated MP4 assembly.
+description: Build a 9:16 Blender science or history short from a topic, direct English narration, render, subtitle and verify the MP4.
 ---
 
-# Dikey 3D kısa film üretimi
+# Konudan filme
 
-1. Konuyu, hedef dili, süreyi, kullanıma izinli varlıkları ve mevcut ses motorunu belirle. Kaynak videoyu koru. Tarih, ölçü, neden ve kayıp sayılarını güvenilir kaynaklardan kontrol et. Tahminleri belirt.
-2. storytelling.md ile iki açılış yaz. İlk karede anlaşılır hareket içereni seç. Plan tablosunda her çekim için başlangıç ve bitiş karesi, görüntü, replik, vurgu, efekt ve altyazı ver.
-3. voice_direction.md ile ilk iki repliği dinle ve temposunu ayarla. Kullanılabilir TTS varsa yalnızca desteklenen seçeneklerini kullan. Yoksa zamanlı metni teslim et ve eksik sesi açıkça belirt. Gerçek kayıt sürelerine göre çekimleri yeniden zamanla.
-4. RULES_BLENDER_5_3.md ve demo.py örneğini kullan. Her çekimi ayrı Blender işleminde kur. Örneğin nesnelerini konuya uygun özgün modellerle değiştir. Teknik kesit ve dış mekân için farklı ışık kur. Ağır simülasyondan önce basit hareket testi yap.
-5. Önce test, sonra hareket önizlemesi al. Başlangıç, temas, bitiş karelerini incele. Işık, ayak kayması, kamera çakışması, hareket yönü ve altyazı örtüşmesini düzelt. Hatalı çekimi tekrar üret.
-6. README.md komutlarıyla kareleri sırala ve finish.py ile birleştir. Çıktıyı sesli ve sessiz izle. İlk iki saniyeyi, son sözcüğü, efekt seviyesini, altyazı eşleşmesini ve süreyi kontrol et. Yalnızca gerçekten çalıştırılan testleri raporla.
+1. Yalnızca konu verildiğinde varsayılan dil Amerikan İngilizcesi, biçim 9:16 ve anlatım enerjik olsun. Önce konuyu en az iki güvenilir kaynakla araştır. Tahminleri ve ölçüleri doğrula. Kullanıcıya kaynakları göster. Telifli görselleri veya birinin sesini kopyalama.
+2. director.md, storytelling.md ve voice_direction.md dosyalarını oku. İki açılış fikrinden ilk karede hareketi en anlaşılır olanı seç. Konuya özel planı runs altında yeni bir JSON dosyasına yaz. examples/eclipse.json basit şema örneğidir. Örnek Boston sahnelerini yalnızca bu olaya uyuyorsa kullan. İzinli yerel varlık varsa model ve asset alanlarıyla assets içindeki GLB dosyasını seç. Karmaşık canlandırmalarda konuya özel ayrı Blender çekimleri tasarla ve önizlemeyi incele. Hazır olmayan model veya simülasyonu yapılmış sayma.
+3. Windows'ta README içindeki ilk kurulum adımlarını kontrol et. Python 3.12, FFmpeg, FFprobe, Blender 5.3 ve proje sanal ortamını kullan. Yerel çalışmada ücretli topic.py gerekli değildir. Kullanıcı özellikle seçmedikçe yerel Kokoro kullan. Hesap anahtarı isteme, yazdırma veya kaydetme.
+4. Önce python produce.py runs/plan.json --hook --profile draft çalıştır. İlk üç çekimi hem sesli hem sessiz değerlendir. Duraklama, vurgu, kelime sonu, ışık ve kadraj hatalarını düzelt. Aynı planı kullanarak python produce.py runs/plan.json --profile final ile tam sürümü üret. Üretim mümkünse yalnızca taslakla durma. Gerekirse önce preview ile ara kontrol yap.
+5. Son MP4'ü izle ve dinle. Sesin son hecesi, efekt düzeyi, altyazı okunurluğu, kaynaklarla uyum ve kare sayısını kontrol et. Film, kaynaklar, yapay ses beyanı ve sınırlamaları teslim et. Çalıştırılamayan adımları belirt. Dışarıya yayınlama.

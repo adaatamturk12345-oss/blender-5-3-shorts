@@ -7,7 +7,7 @@ def clear_scene():
 
 
 def setup_shorts_scene(engine=None, duration_sec=6, fps=30):
-    if fps not in (24, 25, 30, 50, 60) or duration_sec <= 0:
+    if fps not in (15, 24, 25, 30, 50, 60) or duration_sec <= 0:
         raise ValueError("Invalid shot duration or fps")
     scene = bpy.data.scenes.new("Shorts")
     bpy.context.window.scene = scene

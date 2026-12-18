@@ -1,0 +1,12 @@
+{
+  "topic":"Solar eclipse — alignment study",
+  "sources":["https://science.nasa.gov/eclipses/"],
+  "beats":[
+    {"text":"Watch the Moon!", "scene":"design", "style":"hook", "fx":"sweep",
+     "parts":[
+       {"shape":"sphere","at":[0,0,2],"size":[2.4,2.4,2.4],"rgb":[1,0.36,0.01]},
+       {"shape":"ring","at":[0,0,2],"rotate":[90,0,0],"size":[2.85,2.85,0.16],"rgb":[1,0.65,0.03]},
+       {"shape":"sphere","at":[-2,-2.55,2],"to":[0.32,-2.55,2.22],"size":[1.66,1.66,1.66],"rgb":[0.005,0.007,0.01]}
+     ]}
+  ]
+}

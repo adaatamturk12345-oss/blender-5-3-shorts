@@ -1,0 +1,12 @@
+{
+  "topic": "Boston 1919 — Great Molasses Flood",
+  "sources": ["https://www.smithsonianmag.com/smart-news/why-boston-molasses-disaster-was-so-deadly-180961209/", "https://www.history.com/articles/great-molasses-flood-of-1919"],
+  "beats": [
+    {"text":"Think you could outrun this wave?", "style":"hook", "scene":"street", "fx":"sweep"},
+    {"text":"Look closer. That's not water.", "style":"suspense", "scene":"crest", "fx":"none"},
+    {"text":"It's molasses!", "style":"reveal", "scene":"wave", "fx":"hit"},
+    {"text":"In Boston, in nineteen nineteen, a giant steel tank burst.", "style":"rush", "scene":"tank", "fx":"metal"},
+    {"text":"The flood raced through the streets at an estimated thirty-five miles an hour.", "style":"explain", "scene":"street", "fx":"sweep"},
+    {"text":"Twenty-one people lost their lives.", "style":"gravity", "scene":"aftermath", "fx":"none"}
+  ]
+}
