@@ -10,3 +10,7 @@ description: Build a 9:16 Blender science or history short from a topic, direct 
 3. Windows'ta README içindeki ilk kurulum adımlarını kontrol et. Python 3.12, FFmpeg, FFprobe, Blender 5.3 ve proje sanal ortamını kullan. Yerel çalışmada ücretli topic.py gerekli değildir. Kullanıcı özellikle seçmedikçe yerel Kokoro kullan. Hesap anahtarı isteme, yazdırma veya kaydetme.
 4. Önce python produce.py runs/plan.json --hook --profile draft çalıştır. İlk üç çekimi hem sesli hem sessiz değerlendir. Duraklama, vurgu, kelime sonu, ışık ve kadraj hatalarını düzelt. Aynı planı kullanarak python produce.py runs/plan.json --profile final ile tam sürümü üret. Üretim mümkünse yalnızca taslakla durma. Gerekirse önce preview ile ara kontrol yap.
 5. Son MP4'ü izle ve dinle. Sesin son hecesi, efekt düzeyi, altyazı okunurluğu, kaynaklarla uyum ve kare sayısını kontrol et. Film, kaynaklar, yapay ses beyanı ve sınırlamaları teslim et. Çalıştırılamayan adımları belirt. Dışarıya yayınlama.
+
+## Konu seçimi ve çekim denetimi
+
+Konu belirtilmediyse veya trend araştırması istendiyse önce .agents/skills/shorts-trends/SKILL.md yönergelerini kullan. Kullanıcı belirli bir konu seçtiyse sırf daha popüler görünüyor diye değiştirme. Yalnız rapor istenirse üretime geçme. Çekim istendiğinde production-review.md ölçütlerini uygula.

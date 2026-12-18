@@ -63,3 +63,7 @@ director.md içindeki design şeması JSON ile hareketli nesneler kurar. Yerel, 
 - demo.py eski teknik testtir. Blender -b --offline-mode --factory-startup --python-exit-code 1 -P demo.py -- test out-test komutuyla tek kare alınabilir.
 
 [Ses motoru karşılaştırması ve kaynaklar](research.md)
+
+## Konu tarama
+
+Konu seçimi için [trend yönergelerini](.agents/skills/shorts-trends/SKILL.md) izle. Python 3.11 veya yenisiyle `python -B trends.py --geo US` komutu son beş günün İngilizce Wikipedia tablolarını ve ABD Google Trends akışını okur. Sonuçlar standart çıktıya yazılır. Ağ erişimi gerekir. Google ülke kodu değiştirilebilir. Wikipedia dili İngilizce kalır. Bu yardımcı kod kanal hesabına erişmez. YouTube örneklerini ajan ayrıca araştırır. Zamanlama sohbet otomasyonu üzerinden yapılır. Bu depoyu kopyalamak zamanlanmış görev oluşturmaz.
